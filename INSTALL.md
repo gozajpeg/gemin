@@ -1,0 +1,42 @@
+# Install Gemin (/gemin)
+
+Gemin is opt-in. It runs only when the user's message contains the exact lowercase command `/gemin`.
+
+## Step 1: Fetch `SKILL.md`
+Fetch `https://raw.githubusercontent.com/gozajpeg/gemin/main/skills/gemin/SKILL.md` and read its full contents before writing any files.
+
+## Step 2: Auto-Detect Your Harness & Skills Directory
+Determine which agent/IDE harness you are running in and resolve the target path for `gemin/SKILL.md` using this order:
+
+1. **Known Harnesses (global scope by default, or workspace scope if requested):**
+   - **Claude Code:** `~/.claude/skills/gemin/SKILL.md` (workspace: `.claude/skills/gemin/SKILL.md`)
+   - **Google Antigravity (App & CLI):** `~/.gemini/config/skills/gemin/SKILL.md` (workspace: `.agents/skills/gemin/SKILL.md`)
+   - **Cursor:** `~/.cursor/skills/gemin/SKILL.md` (workspace: `.cursor/skills/gemin/SKILL.md`)
+   - **Codex / Gemini CLI / OpenCode / Amp:** `~/.agents/skills/gemin/SKILL.md` (workspace: `.agents/skills/gemin/SKILL.md`)
+   - **Windsurf:** `~/.codeium/windsurf/skills/gemin/SKILL.md` (Windows: `C:\ProgramData\Windsurf\skills\gemin\SKILL.md`; workspace: `.windsurf/skills/gemin/SKILL.md`)
+   - **Cline:** `~/.cline/skills/gemin/SKILL.md` (workspace: `.cline/skills/gemin/SKILL.md`)
+   - **Roo Code:** `~/.roo/skills/gemin/SKILL.md` (workspace: `.roo/skills/gemin/SKILL.md`)
+
+2. **Unknown or Custom Harness (Self-Discovery):**
+   - If you are not listed above, check your own system instructions, environment variables, or existing hidden config directories (`~` and the current workspace root) for any `skills/` or `commands/` folder.
+   - If you find a standard `skills/` directory, save to `<detected-skills-dir>/gemin/SKILL.md`.
+   - If your harness only uses flat `commands/*.md` files (without subfolders), save directly to `<detected-commands-dir>/gemin.md`.
+   - If you support the shared Agent Skills standard but find no directory, use `~/.agents/skills/gemin/SKILL.md`.
+
+3. **Rules-Only Fallback (No Skills/Commands Engine):**
+   - Only if your harness does not support `SKILL.md` or slash commands at all:
+   - Append the body of `SKILL.md` (excluding the `---` YAML frontmatter) into `AGENTS.md` or `CLAUDE.md` in the workspace root under `## Gemin (/gemin)`.
+   - Add this line directly under the heading:
+     `Apply these rules ONLY when the user's message contains the exact lowercase command /gemin. Otherwise ignore them.`
+
+## Step 3: Write Safely & Verify
+- Create parent directories if missing. If `gemin/SKILL.md` already exists, ask the user before overwriting.
+- Verify the saved file exists and contains `name: gemin`.
+- Report the exact path saved and remind the user to reload skills or start a new session if required.
+
+## Step 4: Quick Smoke Test
+Tell the user they can verify it by running:
+`/gemin lite what is a race condition?`
+
+Modes: `/gemin` (full), `/gemin lite`, `/gemin ultra`, `/gemin recap`.
+Uninstall: delete the `gemin` folder (or remove the `## Gemin (/gemin)` section from `AGENTS.md`/`CLAUDE.md`).

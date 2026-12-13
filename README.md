@@ -22,13 +22,25 @@ Gemin runs **only** when your message contains the exact lowercase command `/gem
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 
+```text
+  gemin vs default                  qualitative · 5 prompts · 5 sessions
+
+  Completeness    normal    ████████████████····  4.0/5
+                  gemin     ████████████████████  5.0/5
+  Defensive code  normal    █████████████·······  3.3/5
+                  gemin     ████████████████████  5.0/5
+  Brevity         normal    █████████████████▌··  4.4/5
+                  full      ██████████████······  3.5/5
+                  lite      ████████████████████  5.0/5
+```
+
 ## Install
 
-Paste this into your agent. It must be able to fetch URLs and write files.
-
-```text
-Read https://raw.githubusercontent.com/gozajpeg/gemin/main/INSTALL.md and install Gemin for yourself.
-```
+> [!TIP]
+> Paste this into your agent (it must be able to fetch URLs and write files):
+> ```text
+> Read https://raw.githubusercontent.com/gozajpeg/gemin/main/INSTALL.md and install Gemin for yourself.
+> ```
 
 The agent detects its own harness and installs there only. To use Gemin in several agents, repeat the prompt in each one.
 

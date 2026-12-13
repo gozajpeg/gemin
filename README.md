@@ -18,7 +18,7 @@ Gemin runs **only** when your message contains the exact lowercase command `/gem
 - **Picks a working role** (reviewer, debugger, designer, and so on) and shows it as a one-line label.
 - **Checks before agreeing.** It verifies unsupported claims against files or search instead of accepting them, and it holds its answer under pushback unless you bring new information.
 - **Answers plainly.** Short reasoning, direct instructions, no filler, and a complete deliverable with realistic edge cases and fixes.
-- **Edits code minimally.** It reads existing code first, makes the smallest change that works, and says what it couldn't verify.
+- **Edits code minimally.** It explains the root cause and proposed fix before editing, makes the smallest change that works without stripping safety guards, and says what it couldn't verify.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 
@@ -86,5 +86,5 @@ Delete the `gemin` folder, or remove the `## Gemin (/gemin)` section from `AGENT
 
 | File | Purpose |
 |---|---|
-| [SKILL.md](SKILL.md) | The skill itself |
+| [skills/gemin/SKILL.md](skills/gemin/SKILL.md) | The skill itself |
 | [INSTALL.md](INSTALL.md) | Install instructions the agent follows |

@@ -38,5 +38,5 @@ Determine which agent/IDE harness you are running in and resolve the target path
 Tell the user they can verify it by running:
 `/gemin lite what is a race condition?`
 
-Modes: `/gemin` (full), `/gemin lite`, `/gemin ultra`, `/gemin recap`.
+Modes: `/gemin` (full), `/gemin lite`, `/gemin ultra`, `/gemin recap`, `/gemin off`.
 Uninstall: delete the `gemin` folder (or remove the `## Gemin (/gemin)` section from `AGENTS.md`/`CLAUDE.md`).

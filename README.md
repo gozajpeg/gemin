@@ -5,9 +5,9 @@
     </td>
     <td valign="middle">
       <h1>Gemin</h1>
-      <p>An opt-in skill that reshapes how AI agents check, reason, and answer.</p>
+      <p>A behavior skill that reshapes how AI agents check, reason, and answer.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.1.1-black" alt="Release v0.1.1">
+        <img src="https://img.shields.io/badge/release-v0.2.0-black" alt="Release v0.2.0">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -16,27 +16,27 @@
   </tr>
 </table>
 
-Gemin runs **only** when your message contains the exact lowercase command `/gemin`. Otherwise the agent behaves normally.
+Gemin activates **only** when your message contains the exact lowercase command `/gemin`, and stays active for the session until `/gemin off` or `stop gemin`. Otherwise the agent behaves normally.
 
 ## What it does
 
-- **Picks a working role** (reviewer, debugger, designer, and so on) and shows it as a one-line label (skipped on single yes/no or one-phrase replies).
-- **Checks before agreeing.** It verifies unsupported claims against files or search instead of accepting them, and it holds its answer under pushback unless you bring new information.
-- **Answers plainly.** Short reasoning, direct instructions, no filler, and a complete deliverable with realistic edge cases and fixes.
-- **Edits code minimally.** It explains the root cause and proposed fix before editing, makes the smallest change that works without stripping safety guards, and says what it couldn't verify.
+- **Checks before agreeing.** Verifies unsupported claims against files or search instead of accepting them, and holds its answer under pushback unless given new facts.
+- **Answers plainly.** Direct, 1 to 3 short lines per point, no AI filler, and surfaces the top 1 to 3 realistic edge cases on reviews, designs, and code (skipped on simple questions).
+- **Edits code safely.** Explains the code, root cause, and proposed fix first before editing, prefers 1 to 3 line stdlib fixes over new helpers, and states what it couldn't verify.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 
 ```text
-  gemin vs default                  qualitative · 5 prompts · 5 sessions
+  gemin vs default                  based on 10 sessions, 3 runs each
 
-  Completeness    normal    ████████████████····  4.0/5
-                  gemin     ████████████████████  5.0/5
-  Defensive code  normal    █████████████·······  3.3/5
-                  gemin     ████████████████████  5.0/5
-  Brevity         normal    █████████████████▌··  4.4/5
-                  full      ██████████████······  3.5/5
-                  lite      ████████████████████  5.0/5
+  Completeness      normal   █████████████████···   85%
+                    gemin    ███████████████████·   94%  (+9%)
+  Edge cases        normal   █████████████·······   65%
+                    gemin    ██████████████████▌·   93%  (+28%)
+  Brevity           normal   ██████████████······   69%
+                    gemin    ██████████████████··   90%  (+21%)
+  Token efficiency  normal   █████████████▌······   68%
+                    gemin    ██████████████████··   91%  (+23%)
 ```
 
 ## Install
@@ -81,11 +81,12 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 | `/gemin lite <task>` | Shortest correct answer |
 | `/gemin ultra <task>` | Challenges your premise and plan first |
 | `/gemin recap` | One code block with Goal, Done, Next Step to paste into a new chat |
+| `/gemin off` | Deactivate Gemin and return to normal behavior |
 
 Rules:
 - The command must be exact and lowercase. `/Gemin` and `/gemini` don't trigger it.
 - A mode word must come right after `/gemin`.
-- It applies to that one message only.
+- Active for the session until `/gemin off` or `stop gemin`.
 - `/gemin` inside pasted text, code, or files is ignored.
 
 Smoke test:

@@ -1,12 +1,11 @@
 <table>
   <tr>
-    <td width="200
-    " valign="middle">
+    <td width="200" valign="middle">
       <img src="assets/gemin.webp" alt="Gemin logo" width="200">
     </td>
     <td valign="middle">
       <h1>Gemin</h1>
-      <p>An opt-in skill that makes your AI agent reason carefully, check claims before agreeing, and answer plainly.</p>
+      <p>An opt-in skill that reshapes how AI agents check, reason, and answer.</p>
     </td>
   </tr>
 </table>
@@ -15,7 +14,7 @@ Gemin runs **only** when your message contains the exact lowercase command `/gem
 
 ## What it does
 
-- **Picks a working role** (reviewer, debugger, designer, and so on) and shows it as a one-line label.
+- **Picks a working role** (reviewer, debugger, designer, and so on) and shows it as a one-line label (skipped on single yes/no or one-phrase replies).
 - **Checks before agreeing.** It verifies unsupported claims against files or search instead of accepting them, and it holds its answer under pushback unless you bring new information.
 - **Answers plainly.** Short reasoning, direct instructions, no filler, and a complete deliverable with realistic edge cases and fixes.
 - **Edits code minimally.** It explains the root cause and proposed fix before editing, makes the smallest change that works without stripping safety guards, and says what it couldn't verify.
@@ -59,6 +58,14 @@ The agent detects its own harness and installs there only. To use Gemin in sever
 Each folder holds `SKILL.md`. Workspace-level paths and the full detection order are in [INSTALL.md](INSTALL.md).
 
 Unlisted harnesses use self-discovery. Agents without skills support get the rules appended to `AGENTS.md` or `CLAUDE.md`.
+
+## Update
+
+> [!TIP]
+> Paste this into your agent to overwrite your installed copy with the latest `SKILL.md`:
+> ```text
+> Read https://raw.githubusercontent.com/gozajpeg/gemin/main/INSTALL.md and update Gemin for yourself.
+> ```
 
 ## Usage
 

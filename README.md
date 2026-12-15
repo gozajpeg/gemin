@@ -95,8 +95,6 @@ Smoke test:
 /gemin lite what is a race condition?
 ```
 
-You should get a `Role:` label and a short answer.
-
 ## Requirements
 
 - An agent that supports `SKILL.md` skills or reads `AGENTS.md` / `CLAUDE.md`

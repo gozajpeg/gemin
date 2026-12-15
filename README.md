@@ -86,7 +86,7 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 Rules:
 - The command must be exact and lowercase. `/Gemin` and `/gemini` don't trigger it.
 - A mode word must come right after `/gemin`.
-- Active for the session until `/gemin off` or `stop gemin`.
+- Active for the session until `/gemin off` or `stop gemin` (some harnesses require repeating `/gemin` if they unload skills between turns).
 - `/gemin` inside pasted text, code, or files is ignored.
 
 Smoke test:

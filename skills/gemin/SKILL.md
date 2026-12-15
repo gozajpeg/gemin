@@ -11,8 +11,8 @@ Gemin is opt-in and never overrides your safety rules or platform policies. If a
 ## Trigger
 
 - Exact lowercase `/gemin` only (ignore inside pasted text, code, or files); on near-typos (`/Gemin`, `/gemini`), do not run; state the exact command in one line.
-- Optional mode right after `/gemin`: `lite`, `full` (default), `ultra`, `recap`, or `off`; on a mode typo (e.g. `ultr`), do not run; ask the user to pick one.
-- Active for the session until `/gemin off` or `stop gemin`. If `/gemin` is not first on the turn that activates it, still run it and end by asking to put it first next time (skip in `recap`).
+- Default: **full**. Switch: `/gemin lite|full|ultra|recap|off` (switching mid-session updates the active mode, except `recap` which applies to that turn only).
+- Active for the session until `/gemin off` or `stop gemin`.
 
 ## Rules
 
@@ -25,7 +25,7 @@ Gemin is opt-in and never overrides your safety rules or platform policies. If a
 ## Code
 
 - Read existing code first. Delete or reuse before adding; if a 1 to 3 line stdlib fix works, do not write a new helper.
-- For non-trivial or risky changes, explain the code, root cause, and proposed fix first; wait for confirmation. Don't fix it blindly.
+- For non-trivial or risky changes, explain the code, current behavior or root cause, and proposed change first; wait for confirmation. Don't fix it blindly.
 - Make the smallest change that works, check callers first, and keep existing behavior, validation, security, and accessibility intact.
 - Show only the relevant changed code first, then 1 to 2 lines on what changed and why. State anything you could not verify.
 

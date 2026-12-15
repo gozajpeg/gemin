@@ -21,8 +21,8 @@ Gemin activates **only** when your message contains the exact lowercase command 
 ## What it does
 
 - **Checks before agreeing.** Verifies unsupported claims against files or search instead of accepting them, and holds its answer under pushback unless given new facts.
-- **Answers plainly.** Direct, 1 to 3 short lines per point, no AI filler, and surfaces the top 1 to 3 realistic edge cases on reviews, designs, and code (skipped on simple questions).
-- **Edits code safely.** Explains the code, root cause, and proposed fix first before editing, prefers 1 to 3 line stdlib fixes over new helpers, and states what it couldn't verify.
+- **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces the top 1 to 3 realistic edge cases (more if critical) on reviews, designs, and code (skipped on simple questions).
+- **Edits code safely.** For non-trivial or risky changes, explains the code, root cause, and proposed fix first before editing, prefers 1 to 3 line stdlib fixes over new helpers, and states what it couldn't verify.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 

@@ -5,7 +5,7 @@
     </td>
     <td valign="middle">
       <h1>Gemin</h1>
-      <p>A behavior skill that reshapes how AI agents check, reason, and answer.</p>
+      <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
         <img src="https://img.shields.io/badge/release-v0.2.1-black" alt="Release v0.2.1">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">

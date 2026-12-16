@@ -26,21 +26,6 @@ Gemin activates **only** when your message contains the exact lowercase command 
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 
-```text
-  gemin vs default                  based on 10 sessions, 3 runs each
-
-  Completeness      normal   █████████████████···   85%
-                    gemin    ███████████████████·   94%  (+9%)
-  Edge cases        normal   █████████████·······   65%
-                    gemin    ██████████████████▌·   93%  (+28%)
-  Brevity           normal   ██████████████······   69%
-                    gemin    ██████████████████··   90%  (+21%)
-  Token efficiency  normal   █████████████▌······   68%
-                    gemin    ██████████████████··   91%  (+23%)
-```
-
-> Note: Tested by the author using Antigravity CLI with model Gemini 4 Hydrogen Extra High; results may vary by model and task.
-
 ## Install
 
 > [!TIP]

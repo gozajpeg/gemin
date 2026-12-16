@@ -20,9 +20,9 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies unsupported claims against files or search instead of accepting them, and holds its answer under pushback unless given new facts.
-- **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces the top 1 to 3 realistic edge cases (more if critical) on reviews, designs, and code (skipped on simple questions).
-- **Edits code safely.** For non-trivial or risky changes, explains the code, root cause, and proposed fix first before editing, prefers 1 to 3 line stdlib fixes over new helpers, and states what it couldn't verify.
+- **Checks before agreeing.** Verifies claims against files or search before agreeing, states what it checked and did not, and reconsiders only when given new facts.
+- **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
+- **Edits code safely.** Reuses existing code before adding new code, explains non-trivial or risky changes first (unless already decided), and states what it couldn't verify.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 
@@ -38,6 +38,8 @@ Gemin activates **only** when your message contains the exact lowercase command 
   Token efficiency  normal   █████████████▌······   68%
                     gemin    ██████████████████··   91%  (+23%)
 ```
+
+> Note: Tested by the author using Antigravity CLI with model Gemini 4 Hydrogen Extra High; results may vary by model and task.
 
 ## Install
 

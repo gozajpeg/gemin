@@ -7,7 +7,7 @@
       <h1>Gemin</h1>
       <p>A behavior skill that reshapes how AI agents check, reason, and answer.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.2.0-black" alt="Release v0.2.0">
+        <img src="https://img.shields.io/badge/release-v0.2.1-black" alt="Release v0.2.1">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>

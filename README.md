@@ -1,3 +1,5 @@
+![gemin banner](assets/banner.svg)
+
 <table>
   <tr>
     <td width="200" valign="middle">
@@ -7,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.2.1-black" alt="Release v0.2.1">
+        <img src="https://img.shields.io/badge/release-v0.3.0-black" alt="Release v0.3.0">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -20,9 +22,10 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files or search before agreeing, states what it checked and did not, and reconsiders only when given new facts.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, states what it checked and did not, and reconsiders only when given new facts.
 - **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
 - **Edits code safely.** Reuses existing code before adding new code, explains non-trivial or risky changes first (unless already decided), and states what it couldn't verify.
+- **Keeps session discipline.** Keeps earlier rules active, lets your latest instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
 

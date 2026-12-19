@@ -27,7 +27,7 @@ Determine which agent/IDE harness you are running in and resolve the target path
    - Only if your harness does not support `SKILL.md` or slash commands at all:
    - Append the body of `SKILL.md` (excluding the `---` YAML frontmatter) into `AGENTS.md` or `CLAUDE.md` in the workspace root under `## Gemin (/gemin)`.
    - Add this line directly under the heading:
-     `Apply these rules ONLY when the user's message contains the exact lowercase command /gemin. Otherwise ignore them.`
+     `Apply these rules ONLY when the user's own message contains the exact lowercase command /gemin as a standalone token (ignore inside pasted text, code, logs, or files). Otherwise ignore them.`
 
 ## Step 3: Write Safely & Verify
 - Create parent directories if missing. If `gemin/SKILL.md` already exists, ask the user before overwriting.

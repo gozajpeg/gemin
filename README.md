@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.1-black" alt="Release v0.3.1">
+        <img src="https://img.shields.io/badge/release-v0.3.2-black" alt="Release v0.3.2">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -22,7 +22,7 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, states what it checked and did not, and reconsiders only when given new facts.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, states what it checked and did not, reconsiders when given new facts, and doesn't agree just to be polite.
 - **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
 - **Edits code safely.** Reuses existing code before adding new code, explains non-trivial or risky changes first (unless already decided), and states what it couldn't verify.
 - **Keeps session discipline.** Keeps earlier rules active, lets your latest instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
@@ -70,14 +70,14 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 | `/gemin <task>` | Full mode (default) |
 | `/gemin lite <task>` | Shortest correct answer |
 | `/gemin ultra <task>` | Challenges your premise and plan first |
-| `/gemin recap` | One code block with Goal, Done, Next Step to paste into a new chat |
+| `/gemin recap` | One code block with Goal, Done, Next Step (plus Verify if high-stakes) to paste into a new chat |
 | `/gemin off` | Deactivate Gemin and return to normal behavior |
 
 Rules:
 - The command must be exact and lowercase. `/Gemin` and `/gemini` don't trigger it.
 - A mode word must come right after `/gemin`.
 - Active for the session until `/gemin off` or `stop gemin` (some harnesses require repeating `/gemin` if they unload skills between turns).
-- `/gemin` inside pasted text, code, or files is ignored.
+- `/gemin` inside pasted text, code, logs, or files is ignored.
 
 Smoke test:
 

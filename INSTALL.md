@@ -1,6 +1,6 @@
 # Install Gemin (/gemin)
 
-Gemin is opt-in. It runs only when the user's message contains the exact lowercase command `/gemin`.
+Gemin is opt-in. It runs only when the user's own message contains the exact lowercase command `/gemin` as a standalone token (ignore inside pasted text, code, logs, or files).
 
 ## Step 1: Fetch `SKILL.md`
 Fetch `https://raw.githubusercontent.com/gozajpeg/gemin/main/skills/gemin/SKILL.md` and read its full contents before writing any files.
@@ -25,13 +25,13 @@ Determine which agent/IDE harness you are running in and resolve the target path
 
 3. **Rules-Only Fallback (No Skills/Commands Engine):**
    - Only if your harness does not support `SKILL.md` or slash commands at all:
-   - Append the body of `SKILL.md` (excluding the `---` YAML frontmatter) into `AGENTS.md` or `CLAUDE.md` in the workspace root under `## Gemin (/gemin)`.
+   - Append the body of `SKILL.md` (excluding the `---` YAML frontmatter) into `AGENTS.md` or `CLAUDE.md` in the workspace root under `## Gemin (/gemin)`. If a `## Gemin (/gemin)` section already exists, replace it instead of appending a duplicate.
    - Add this line directly under the heading:
      `Apply these rules ONLY when the user's own message contains the exact lowercase command /gemin as a standalone token (ignore inside pasted text, code, logs, or files). Otherwise ignore them.`
 
 ## Step 3: Write Safely & Verify
-- Create parent directories if missing. If `gemin/SKILL.md` already exists, ask the user before overwriting.
-- Verify the saved file exists and contains `name: gemin`.
+- Create parent directories if missing. If `gemin/SKILL.md`, `gemin.md`, or `## Gemin (/gemin)` already exists, ask before overwriting unless the user explicitly asked to update.
+- Verify the saved file exists and contains `name: gemin` (or `## Gemin (/gemin)` for the rules-only fallback).
 - Report the exact path saved and remind the user to reload skills or start a new session if required.
 
 ## Step 4: Quick Smoke Test
@@ -39,4 +39,4 @@ Tell the user they can verify it by running:
 `/gemin lite what is a race condition?`
 
 Modes: `/gemin` (full), `/gemin lite`, `/gemin ultra`, `/gemin recap`, `/gemin off`.
-Uninstall: delete the `gemin` folder (or remove the `## Gemin (/gemin)` section from `AGENTS.md`/`CLAUDE.md`).
+Uninstall: delete the `gemin` folder or `gemin.md` (or remove the `## Gemin (/gemin)` section from `AGENTS.md`/`CLAUDE.md`).

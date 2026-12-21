@@ -1,6 +1,6 @@
 ![gemin banner](assets/banner.svg)
 
-<table>
+<table width="100%">
   <tr>
     <td width="200" valign="middle">
       <img src="assets/gemin.webp" alt="Gemin logo" width="200">
@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.2-black" alt="Release v0.3.2">
+        <img src="https://img.shields.io/badge/release-v0.3.3-black" alt="Release v0.3.3">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -27,7 +27,7 @@ Gemin activates **only** when your message contains the exact lowercase command 
 - **Edits code safely.** Reuses existing code before adding new code, explains non-trivial or risky changes first (unless already decided), and states what it couldn't verify.
 - **Keeps session discipline.** Keeps earlier rules active, lets your latest instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
-- **Never overrides safety rules.** It shapes how the agent reasons and writes, nothing more.
+- **Never overrides safety rules.** It shapes how the agent checks, edits, and writes, nothing more. It does not make the underlying model smarter, add new capabilities, or guarantee zero mistakes. Effects vary by model and task, since stronger models already do much of this by default.
 
 ## Install
 
@@ -76,8 +76,8 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 Rules:
 - The command must be exact and lowercase. `/Gemin` and `/gemini` don't trigger it.
 - A mode word must come right after `/gemin`.
-- Active for the session until `/gemin off` or `stop gemin` (some harnesses require repeating `/gemin` if they unload skills between turns).
-- `/gemin` inside pasted text, code, logs, or files is ignored.
+- Active for the session until `/gemin off` or exact lowercase `stop gemin` (some harnesses require repeating `/gemin` if they unload skills between turns).
+- `/gemin` and `stop gemin` inside pasted text, code, logs, or files are ignored.
 
 Smoke test:
 

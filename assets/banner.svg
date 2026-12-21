@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180" role="img" aria-label="/gemin - check first. answer plainly.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180" role="img" aria-label="/gemin - opt-in behavior skill for coding agents">
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
     .prompt { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 36px; font-weight: 600; }
@@ -18,15 +18,17 @@
       0%, 100% { opacity: 0.55; }
       50% { opacity: 1; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor, .star-a, .star-b { animation: none; }
+    }
   </style>
   <rect class="bg" x="1" y="1" width="798" height="178" rx="10" />
 
   <!-- Left: prompt and tagline -->
   <text x="56" y="84">
-    <tspan class="prompt">&gt; </tspan><tspan class="cmd">/gemin</tspan>
+    <tspan class="prompt">&gt; </tspan><tspan class="cmd">/gemin </tspan><tspan class="cursor" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="34">&#9608;</tspan>
   </text>
-  <rect class="cursor" x="236" y="56" width="14" height="32" rx="1" />
-  <text class="sub" x="56" y="124">Agents are disciplined</text>
+  <text class="sub" x="56" y="124">opt-in behavior skill for coding agents</text>
 
   <!-- Right: Gemini constellation (Castor & Pollux) -->
   <g transform="translate(586, 24)">

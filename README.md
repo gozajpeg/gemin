@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.3-black" alt="Release v0.3.3">
+        <img src="https://img.shields.io/badge/release-v0.3.4-black" alt="Release v0.3.4">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -22,10 +22,10 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, states what it checked and did not, reconsiders when given new facts, and doesn't agree just to be polite.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked and did not, reconsiders when given new facts, and doesn't agree just to be polite.
 - **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
-- **Edits code safely.** Reuses existing code before adding new code, explains non-trivial or risky changes first (unless already decided), and states what it couldn't verify.
-- **Keeps session discipline.** Keeps earlier rules active, lets your latest instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
+- **Edits code safely.** Reuses existing code before adding new, explains non-trivial or risky changes first (unless already decided), and cleans up temporary files it creates (noting any removed or kept).
+- **Keeps session discipline.** Keeps earlier rules active, lets your latest user instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent checks, edits, and writes, nothing more. It does not make the underlying model smarter, add new capabilities, or guarantee zero mistakes. Effects vary by model and task, since stronger models already do much of this by default.
 
@@ -56,6 +56,9 @@ Each folder holds `SKILL.md`. Workspace-level paths and the full detection order
 Unlisted harnesses use self-discovery. Agents without skills support get the rules appended to `AGENTS.md` or `CLAUDE.md`.
 
 ## Update
+
+> [!NOTE]
+> Models and agent harnesses change quickly, so Gemin may update anytime to patch misses and stay compatible across agents.
 
 > [!TIP]
 > Paste this into your agent to overwrite your installed copy with the latest `SKILL.md`:

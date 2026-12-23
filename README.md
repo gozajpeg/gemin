@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.4-black" alt="Release v0.3.4">
+        <img src="https://img.shields.io/badge/release-v0.3.5-black" alt="Release v0.3.5">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -22,12 +22,29 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked and did not, reconsiders when given new facts, and doesn't agree just to be polite.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked and did not, states whether a workaround is worth it and its limits before suggesting one, reconsiders when given new facts, and doesn't agree just to be polite.
 - **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
 - **Edits code safely.** Reuses existing code before adding new, explains non-trivial or risky changes first (unless already decided), and cleans up temporary files it creates (noting any removed or kept).
 - **Keeps session discipline.** Keeps earlier rules active, lets your latest user instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
 - **Never overrides safety rules.** It shapes how the agent checks, edits, and writes, nothing more. It does not make the underlying model smarter, add new capabilities, or guarantee zero mistakes. Effects vary by model and task, since stronger models already do much of this by default.
+
+## Results
+
+```text
+  gemin v0.3.5          unhinted A/B · 1 prompt · 5 models (Antigravity)
+
+  Checked / Not chk     control                        0/5
+                        /gemin   ████████████████      4/5
+  With edge cases       control                        0/5
+                        /gemin   ████████████████      4/5
+  Quote isolation       control  ████                  1/5
+                        /gemin   ████████████████████  5/5
+  No premature nagging  control  ████████              2/5
+                        /gemin   ████████████████████  5/5
+
+  Full results & 30-run smoke test: BENCHMARK.md
+```
 
 ## Install
 
@@ -105,3 +122,4 @@ Delete the `gemin` folder, or remove the `## Gemin (/gemin)` section from `AGENT
 |---|---|
 | [skills/gemin/SKILL.md](skills/gemin/SKILL.md) | The skill itself |
 | [INSTALL.md](INSTALL.md) | Install instructions the agent follows |
+| [BENCHMARK.md](BENCHMARK.md) | A/B and compliance test results (`v0.3.5`) |

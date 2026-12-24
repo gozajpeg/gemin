@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.5-black" alt="Release v0.3.5">
+        <img src="https://img.shields.io/badge/release-v0.3.6-black" alt="Release v0.3.6">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -18,7 +18,7 @@
   </tr>
 </table>
 
-Gemin activates **only** when your message contains the exact lowercase command `/gemin`, and stays active for the session until `/gemin off` or `stop gemin`. Otherwise the agent behaves normally.
+Gemin activates **only** when your message contains the exact lowercase command `/gemin`, and stays active for the session until `/gemin off` or exact lowercase `stop gemin`. Otherwise the agent behaves normally.
 
 ## What it does
 
@@ -32,19 +32,21 @@ Gemin activates **only** when your message contains the exact lowercase command 
 ## Results
 
 ```text
-  gemin v0.3.5          unhinted A/B · 1 prompt · 5 models (Antigravity)
+  gemin v0.3.6          unhinted A/B · 1 prompt · 7 models (Antigravity + Copilot)
 
-  Checked / Not chk     control                        0/5
-                        /gemin   ████████████████      4/5
-  With edge cases       control                        0/5
-                        /gemin   ████████████████      4/5
-  Quote isolation       control  ████                  1/5
-                        /gemin   ████████████████████  5/5
-  No premature nagging  control  ████████              2/5
-                        /gemin   ████████████████████  5/5
-
-  Full results & 30-run smoke test: BENCHMARK.md
+  Transparency   Control                        0/7
+                 /gemin   █████████████████     6/7
+  Awareness      Control                        0/7
+                 /gemin   ██████████████        5/7
+  Isolation      Control  ███████████           4/7
+                 /gemin   █████████████████     6/7
+  Judgment       Control  ████████████████████  7/7
+                 /gemin   ████████████████████  7/7
 ```
+
+Full results: [v0.3.6](benchmarks/v0.3.6.md)
+
+Previous results: [v0.3.5](benchmarks/v0.3.5.md)
 
 ## Install
 
@@ -122,4 +124,5 @@ Delete the `gemin` folder, or remove the `## Gemin (/gemin)` section from `AGENT
 |---|---|
 | [skills/gemin/SKILL.md](skills/gemin/SKILL.md) | The skill itself |
 | [INSTALL.md](INSTALL.md) | Install instructions the agent follows |
-| [BENCHMARK.md](BENCHMARK.md) | A/B and compliance test results (`v0.3.5`) |
+| [benchmarks/v0.3.6.md](benchmarks/v0.3.6.md) | `v0.3.6` unhinted A/B results |
+| [benchmarks/v0.3.5.md](benchmarks/v0.3.5.md) | Historical `v0.3.5` A/B and 30-run smoke test |

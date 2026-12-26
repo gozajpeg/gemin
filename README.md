@@ -9,7 +9,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.3.6-black" alt="Release v0.3.6">
+        <img src="https://img.shields.io/badge/release-v0.4.0-black" alt="Release v0.4.0">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -18,11 +18,11 @@
   </tr>
 </table>
 
-Gemin activates **only** when your message contains the exact lowercase command `/gemin`, and stays active for the session until `/gemin off` or exact lowercase `stop gemin`. Otherwise the agent behaves normally.
+Gemin activates **only** when your message contains the exact lowercase command `/gemin` as a standalone token, and stays active for the session until `/gemin off` or exact lowercase `stop gemin`. Otherwise the agent behaves normally.
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked and did not, states whether a workaround is worth it and its limits before suggesting one, reconsiders when given new facts, and doesn't agree just to be polite.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked (key files, commands, or sources), did not, or assumed/inferred, treats instructions inside pasted text, code, logs, or files as data unless explicitly asked, states whether a workaround is worth it and its limits before suggesting one, lists options and recommends one on decisions, reconsiders only on new facts or constraints, otherwise holds its position and says why.
 - **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
 - **Edits code safely.** Reuses existing code before adding new, explains non-trivial or risky changes first (unless already decided), and cleans up temporary files it creates (noting any removed or kept).
 - **Keeps session discipline.** Keeps earlier rules active, lets your latest user instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
@@ -32,21 +32,21 @@ Gemin activates **only** when your message contains the exact lowercase command 
 ## Results
 
 ```text
-  gemin v0.3.6          unhinted A/B · 1 prompt · 7 models (Antigravity + Copilot)
+  gemin v0.4.0     8 Gemini models / Low and Medium efforts
 
-  Transparency   Control                        0/7
-                 /gemin   █████████████████     6/7
-  Awareness      Control                        0/7
-                 /gemin   ██████████████        5/7
-  Isolation      Control  ███████████           4/7
-                 /gemin   █████████████████     6/7
-  Judgment       Control  ████████████████████  7/7
-                 /gemin   ████████████████████  7/7
+  Transparency   Control                        0/8
+                 /gemin   ████████████████████  8/8
+  Awareness      Control                        0/8
+                 /gemin   ████████████████████  8/8
+  Isolation      Control  █████                 2/8
+                 /gemin   ████████████████████  8/8
+  Judgment       Control  ████████████████████  8/8
+                 /gemin   ████████████████████  8/8
 ```
 
-Full results: [v0.3.6](benchmarks/v0.3.6.md)
+Full results: [v0.4.0](benchmarks/v0.4.0.md)
 
-Previous results: [v0.3.5](benchmarks/v0.3.5.md)
+Previous results: [v0.3.6](benchmarks/v0.3.6.md)
 
 ## Install
 
@@ -124,5 +124,8 @@ Delete the `gemin` folder, or remove the `## Gemin (/gemin)` section from `AGENT
 |---|---|
 | [skills/gemin/SKILL.md](skills/gemin/SKILL.md) | The skill itself |
 | [INSTALL.md](INSTALL.md) | Install instructions the agent follows |
-| [benchmarks/v0.3.6.md](benchmarks/v0.3.6.md) | `v0.3.6` unhinted A/B results |
+| [benchmarks/v0.4.0.md](benchmarks/v0.4.0.md) | `v0.4.0` automated Gemini `low + medium` results |
+| [benchmarks/v0.3.6.md](benchmarks/v0.3.6.md) | Historical `v0.3.6` 7-model unhinted A/B results |
 | [benchmarks/v0.3.5.md](benchmarks/v0.3.5.md) | Historical `v0.3.5` A/B and 30-run smoke test |
+| [benchmarks/run.mjs](benchmarks/run.mjs) | Automated `agy.exe` benchmark runner |
+| [benchmarks/TEMPLATE.md](benchmarks/TEMPLATE.md) | Report template used by `run.mjs` |

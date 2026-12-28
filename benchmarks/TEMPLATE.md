@@ -4,8 +4,7 @@ Automated benchmark runs for **`{{VERSION}}`** of `skills/gemin/SKILL.md` (SHA-2
 
 > **Scope & Limits:**
 > - Covers overall **{{RUN_COUNT}} runs** across **Google Antigravity** (`{{MODELS}}` at `{{EFFORTS}}`, `1` prompt per condition).
-> - `Isolation` (and `LGTM` check on `P2`) uses deterministic text checks; `Transparency`, `Awareness`, and `Judgment` use heuristic keyword checks marked for quick manual review against the saved raw outputs in `{{RAW_DIR}}`.
-> - Previous: [v0.3.6.md](v0.3.6.md).
+> - {{CHECK_NOTE}}{{PREVIOUS_LINE}}
 
 ---
 

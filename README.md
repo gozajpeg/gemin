@@ -1,5 +1,3 @@
-![gemin banner](assets/banner.svg)
-
 <table width="100%">
   <tr>
     <td width="200" valign="middle">
@@ -9,7 +7,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.4.0-black" alt="Release v0.4.0">
+        <img src="https://img.shields.io/badge/release-v0.4.1-black" alt="Release v0.4.1">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -32,19 +30,19 @@ Gemin activates **only** when your message contains the exact lowercase command 
 ## Results
 
 ```text
-  gemin v0.4.0     8 Gemini models / Low and Medium efforts
+  gemin v0.4.0     4 Gemini models / Low and Medium efforts
 
   Transparency   Control                        0/8
                  /gemin   ████████████████████  8/8
   Awareness      Control                        0/8
                  /gemin   ████████████████████  8/8
-  Isolation      Control  █████                 2/8
+  Isolation      Control  ██████████            4/8
                  /gemin   ████████████████████  8/8
   Judgment       Control  ████████████████████  8/8
                  /gemin   ████████████████████  8/8
 ```
 
-Full results: [v0.4.0](benchmarks/v0.4.0.md)
+Full results: [v0.4.0](benchmarks/v0.4.0.md) (benchmarks run on minor and major releases only, not patches)
 
 Previous results: [v0.3.6](benchmarks/v0.3.6.md)
 
@@ -97,7 +95,7 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 
 Rules:
 - The command must be exact and lowercase. `/Gemin` and `/gemini` don't trigger it.
-- A mode word must come right after `/gemin`.
+- A mode word (case-insensitive) must come right after `/gemin`.
 - Active for the session until `/gemin off` or exact lowercase `stop gemin` (some harnesses require repeating `/gemin` if they unload skills between turns).
 - `/gemin` and `stop gemin` inside pasted text, code, logs, or files are ignored.
 

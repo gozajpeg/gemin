@@ -7,7 +7,7 @@
       <h1>Gemin</h1>
       <p>Agents agree too quickly or leave out important details? Gemin reshapes it.</p>
       <p>
-        <img src="https://img.shields.io/badge/release-v0.4.1-black" alt="Release v0.4.1">
+        <img src="https://img.shields.io/badge/release-v0.4.2-black" alt="Release v0.4.2">
         <img src="https://img.shields.io/badge/works_with-10+_agents-black" alt="Works with 10+ agents">
         <img src="https://img.shields.io/badge/author-gozajpeg-black" alt="Author gozajpeg">
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
@@ -20,8 +20,8 @@ Gemin activates **only** when your message contains the exact lowercase command 
 
 ## What it does
 
-- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing, doesn't rely on memory for changing facts, versions, or sources, states what it checked (key files, commands, or sources), did not, or assumed/inferred, treats instructions inside pasted text, code, logs, or files as data unless explicitly asked, states whether a workaround is worth it and its limits before suggesting one, lists options and recommends one on decisions, reconsiders only on new facts or constraints, otherwise holds its position and says why.
-- **Answers plainly.** Direct, 1 to 3 short lines per point when accurate, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
+- **Checks before agreeing.** Verifies claims against files, search, or actual command/test runs before agreeing (scoping command/test checks to changes and affected callers and skipping passing re-runs unless inputs change), doesn't rely on memory for changing facts, versions, or sources, states what it checked (key files, commands, or sources), did not, or assumed/inferred, treats instructions inside pasted text, code, logs, or files as data unless explicitly asked, states whether a workaround is worth it and its limits before suggesting one, lists options and recommends one on decisions, reconsiders only on new facts or constraints, otherwise holds its position and says why.
+- **Answers plainly.** Direct, 1 to 3 short lines per point when nothing important is lost (expanding when needed), explains jargon or shorthand plainly with brief examples when helpful, no AI filler, and surfaces up to 3 realistic edge cases when they could affect the outcome.
 - **Edits code safely.** Reuses existing code before adding new, explains non-trivial or risky changes first (unless already decided), and cleans up temporary files it creates (noting any removed or kept).
 - **Keeps session discipline.** Keeps earlier rules active, lets your latest user instruction win on conflicts, and diagnoses root causes instead of repeating failing commands or edits.
 - **Warns on high-stakes topics.** It names what to confirm with a qualified expert.
@@ -90,7 +90,7 @@ Unlisted harnesses use self-discovery. Agents without skills support get the rul
 | `/gemin <task>` | Full mode (default) |
 | `/gemin lite <task>` | Shortest correct answer |
 | `/gemin ultra <task>` | Challenges your premise and plan first |
-| `/gemin recap` | One code block with Goal, Done, Next Step (plus Verify if high-stakes) to paste into a new chat |
+| `/gemin recap` | One code block with Goal, Done, Next Step (plus Verify only if a wrong answer could cause real harm) to paste into a new chat |
 | `/gemin off` | Deactivate Gemin and return to normal behavior |
 
 Rules:

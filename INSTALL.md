@@ -9,7 +9,7 @@ Fetch `https://raw.githubusercontent.com/gozajpeg/gemin/main/skills/gemin/SKILL.
 Determine which agent/IDE harness you are running in and resolve the target path for `gemin/SKILL.md` using this order:
 
 1. **Known Harnesses (global scope by default, or workspace scope if requested):**
-   - **Claude Code:** `~/.claude/skills/gemin/SKILL.md` (workspace: `.claude/skills/gemin/SKILL.md`)
+   - **Claude Code:** `~/.claude/skills/gemin/SKILL.md` (workspace: `.claude/skills/gemin/SKILL.md`; use workspace scope and commit it for remote cloud/Cowork sessions, which ignore `~/.claude/skills/`)
    - **Google Antigravity (App & CLI):** `~/.gemini/config/skills/gemin/SKILL.md` (workspace: `.agents/skills/gemin/SKILL.md`)
    - **Cursor:** `~/.cursor/skills/gemin/SKILL.md` (workspace: `.cursor/skills/gemin/SKILL.md`)
    - **Codex / Gemini CLI / OpenCode / Amp:** `~/.agents/skills/gemin/SKILL.md` (workspace: `.agents/skills/gemin/SKILL.md`)
